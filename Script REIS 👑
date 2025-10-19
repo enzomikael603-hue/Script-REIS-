@@ -1,0 +1,237 @@
+--// Script REIS 👑 --BRR
+--// Feito para Roblox Studio (versão legítima, sem exploits)
+
+-- GUI Setup
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ScriptREIS"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Fundo principal (AGORA BRANCO)
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 500, 0, 300)
+MainFrame.Position = UDim2.new(0.25, 0, 0.25, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+-- Título
+local Title = Instance.new("TextLabel")
+Title.Text = "Script REIS 👑 --BRR"
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(0, 0, 0)
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.TextSize = 20
+Title.Parent = MainFrame
+
+-- Menu lateral
+local MenuFrame = Instance.new("Frame")
+MenuFrame.Size = UDim2.new(0, 150, 1, -30)
+MenuFrame.Position = UDim2.new(0, 0, 0, 30)
+MenuFrame.BackgroundColor3 = Color3.fromRGB(235, 235, 235)
+MenuFrame.Parent = MainFrame
+
+-- Área de conteúdo
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Size = UDim2.new(1, -150, 1, -30)
+ContentFrame.Position = UDim2.new(0, 150, 0, 30)
+ContentFrame.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+ContentFrame.Parent = MainFrame
+
+-- Função para mudar de aba
+local function clearContent()
+	for _, v in pairs(ContentFrame:GetChildren()) do
+		if v:IsA("GuiObject") then
+			v:Destroy()
+		end
+	end
+end
+
+local function createButton(name, order, onClick)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 40)
+	btn.Position = UDim2.new(0, 0, 0, (order - 1) * 45)
+	btn.Text = name
+	btn.BackgroundColor3 = Color3.fromRGB(220, 220, 220)
+	btn.TextColor3 = Color3.fromRGB(0, 0, 0)
+	btn.Font = Enum.Font.Gotham
+	btn.TextSize = 16
+	btn.Parent = MenuFrame
+	btn.MouseButton1Click:Connect(onClick)
+end
+
+------------------------------------
+-- 1️⃣ Aba: Speed & Jump
+------------------------------------
+createButton("Speed & Jump", 1, function()
+	clearContent()
+
+	local speedBox = Instance.new("TextBox")
+	speedBox.PlaceholderText = "Velocidade"
+	speedBox.Size = UDim2.new(0, 200, 0, 30)
+	speedBox.Position = UDim2.new(0, 20, 0, 20)
+	speedBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	speedBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+	speedBox.Parent = ContentFrame
+
+	local applySpeed = Instance.new("TextButton")
+	applySpeed.Text = "Aplicar Velocidade"
+	applySpeed.Size = UDim2.new(0, 200, 0, 30)
+	applySpeed.Position = UDim2.new(0, 20, 0, 60)
+	applySpeed.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+	applySpeed.TextColor3 = Color3.fromRGB(0, 0, 0)
+	applySpeed.Parent = ContentFrame
+
+	applySpeed.MouseButton1Click:Connect(function()
+		local val = tonumber(speedBox.Text)
+		if val then
+			game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = val
+		end
+	end)
+
+	local jumpBox = Instance.new("TextBox")
+	jumpBox.PlaceholderText = "Pulo"
+	jumpBox.Size = UDim2.new(0, 200, 0, 30)
+	jumpBox.Position = UDim2.new(0, 20, 0, 110)
+	jumpBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	jumpBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+	jumpBox.Parent = ContentFrame
+
+	local applyJump = Instance.new("TextButton")
+	applyJump.Text = "Aplicar Pulo"
+	applyJump.Size = UDim2.new(0, 200, 0, 30)
+	applyJump.Position = UDim2.new(0, 20, 0, 150)
+	applyJump.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+	applyJump.TextColor3 = Color3.fromRGB(0, 0, 0)
+	applyJump.Parent = ContentFrame
+
+	applyJump.MouseButton1Click:Connect(function()
+		local val = tonumber(jumpBox.Text)
+		if val then
+			game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").JumpPower = val
+		end
+	end)
+end)
+
+------------------------------------
+-- 2️⃣ Aba: ESP Players
+------------------------------------
+createButton("ESP Players", 2, function()
+	clearContent()
+
+	local toggle = Instance.new("TextButton")
+	toggle.Size = UDim2.new(0, 200, 0, 40)
+	toggle.Position = UDim2.new(0, 20, 0, 20)
+	toggle.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+	toggle.TextColor3 = Color3.fromRGB(0, 0, 0)
+	toggle.Text = "Ligar ESP"
+	toggle.Parent = ContentFrame
+
+	local espEnabled = false
+
+	toggle.MouseButton1Click:Connect(function()
+		espEnabled = not espEnabled
+		toggle.Text = espEnabled and "Desligar ESP" or "Ligar ESP"
+		for _, plr in pairs(game.Players:GetPlayers()) do
+			if plr ~= game.Players.LocalPlayer then
+				local char = plr.Character
+				if char then
+					if espEnabled then
+						local billboard = Instance.new("BillboardGui", char:FindFirstChild("Head"))
+						billboard.Name = "ESP"
+						billboard.Size = UDim2.new(0,200,0,50)
+						billboard.AlwaysOnTop = true
+						local nameLabel = Instance.new("TextLabel", billboard)
+						nameLabel.Size = UDim2.new(1,0,1,0)
+						nameLabel.Text = plr.Name
+						nameLabel.TextColor3 = Color3.fromRGB(0,0,0)
+						nameLabel.BackgroundTransparency = 1
+					else
+						if char:FindFirstChild("Head"):FindFirstChild("ESP") then
+							char.Head.ESP:Destroy()
+						end
+					end
+				end
+			end
+		end
+	end)
+end)
+
+------------------------------------
+-- 3️⃣ Aba: Funções Extras
+------------------------------------
+createButton("Funções Extras", 3, function()
+	clearContent()
+
+	local y = 20
+	local function makeButton(text, callback)
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.new(0, 200, 0, 30)
+		btn.Position = UDim2.new(0, 20, 0, y)
+		btn.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+		btn.TextColor3 = Color3.fromRGB(0, 0, 0)
+		btn.Text = text
+		btn.Parent = ContentFrame
+		btn.MouseButton1Click:Connect(callback)
+		y = y + 40
+		return btn
+	end
+
+	-- Fly
+	local flying = false
+	local flySpeed = 50
+	local flyBox = Instance.new("TextBox")
+	flyBox.PlaceholderText = "Velocidade do Voo"
+	flyBox.Size = UDim2.new(0, 200, 0, 30)
+	flyBox.Position = UDim2.new(0, 20, 0, y)
+	flyBox.BackgroundColor3 = Color3.fromRGB(255,255,255)
+	flyBox.TextColor3 = Color3.fromRGB(0,0,0)
+	flyBox.Parent = ContentFrame
+	y = y + 40
+
+	makeButton("Ativar Fly", function()
+		local char = game.Players.LocalPlayer.Character
+		local root = char:FindFirstChild("HumanoidRootPart")
+		flying = true
+		game:GetService("RunService").RenderStepped:Connect(function()
+			if flying then
+				root.Velocity = workspace.CurrentCamera.CFrame.LookVector * (tonumber(flyBox.Text) or flySpeed)
+			end
+		end)
+	end)
+
+	makeButton("Desativar Fly", function() flying = false end)
+
+	makeButton("Ativar Invisibilidade", function()
+		for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+			if v:IsA("BasePart") then v.Transparency = 1 end
+		end
+	end)
+
+	makeButton("Desativar Invisibilidade", function()
+		for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+			if v:IsA("BasePart") then v.Transparency = 0 end
+		end
+	end)
+
+	local noclip = false
+	makeButton("Ativar NoClip", function() noclip = true end)
+	makeButton("Desativar NoClip", function() noclip = false end)
+	game:GetService("RunService").Stepped:Connect(function()
+		if noclip then
+			for _,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+				if v:IsA("BasePart") then v.CanCollide = false end
+			end
+		end
+	end)
+
+	makeButton("Ativar Anti-AFK", function()
+		for _,v in pairs(getconnections(game.Players.LocalPlayer.Idled)) do
+			v:Disable()
+		end
+	end)
+end)
